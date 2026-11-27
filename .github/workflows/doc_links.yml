@@ -1,0 +1,44 @@
+name: Documentation Link Check
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches:
+      - main
+    paths:
+      - '.github/workflows/doc_links.yml'
+      - 'docs/**'
+      - 'scripts/check_links.py'
+  schedule:
+    # Add-on documentation is published from other repositories, so check
+    # regularly that the links generated from docs/addons.yml still resolve.
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: 3.12
+          cache: pip
+          cache-dependency-path: docs/requirements-doc.txt
+          pip-install: |
+            -r docs/requirements-doc.txt
+
+      - name: Build
+        working-directory: docs
+        run: |
+          make html SPHINXOPTS="-W --keep-going"
+
+      - name: Check links
+        run: |
+          python scripts/check_links.py docs/_build_sphinx/html

@@ -1,0 +1,11 @@
+# editors
+.vscode
+
+# python
+.venv
+venv
+__pycache__/
+
+# docs
+/docs/_build*
+/docs/publish

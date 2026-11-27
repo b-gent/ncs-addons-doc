@@ -1,0 +1,17 @@
+.. ### nRF Connect SDK documentation
+
+.. _`Installing the nRF Connect SDK`: https://nrfconnectdocs.nordicsemi.com/ncs/|ncs_version|/nrf/installation/install_ncs.html
+.. _`Building an application`: https://nrfconnectdocs.nordicsemi.com/ncs/|ncs_version|/nrf/app_dev/config_and_build/building.html
+.. _`Programming an application`: https://nrfconnectdocs.nordicsemi.com/ncs/|ncs_version|/nrf/app_dev/programming.html
+.. _`Software maturity levels`: https://nrfconnectdocs.nordicsemi.com/ncs/|ncs_version|/nrf/releases_and_maturity/software_maturity.html
+.. _`West`: https://nrfconnectdocs.nordicsemi.com/ncs/|ncs_version|/zephyr/develop/west/index.html
+
+.. ### Tools and support
+
+.. _`nRF Connect for VS Code`: https://docs.nordicsemi.com/bundle/nrf-connect-vscode/page/index.html
+.. _`DevZone`: https://devzone.nordicsemi.com
+.. _`Nordic Developer Academy`: https://academy.nordicsemi.com
+
+.. ### This repository
+
+.. _`ncs-addons-doc repository`: https://github.com/nrfconnect/ncs-addons-doc

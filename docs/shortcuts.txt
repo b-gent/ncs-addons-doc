@@ -1,0 +1,7 @@
+.. ### Versions
+
+.. |ncs_version| replace:: latest
+
+.. |NCS| replace:: nRF Connect SDK
+.. |nRFVSC| replace:: nRF Connect for VS Code extension
+.. |addon_index| replace:: nRF Connect SDK add-on index

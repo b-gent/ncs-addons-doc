@@ -1,0 +1,450 @@
+# nRF Connect SDK add-on catalog
+#
+# This file is the single source of truth for the add-on overview, the
+# per-add-on sections, the recent releases, and the compatibility matrix in this docset.
+# It is rendered by the ``addon-catalog`` directive in _extensions/addon_catalog.py.
+#
+# Only Nordic Semiconductor add-ons are listed here.
+#
+# Add-on fields
+# -------------
+# id             (required) Unique key, the GitHub repository name. Used for anchors and ``requires``.
+# name           (required) Display name of the add-on.
+# repo           (required) URL of the GitHub repository (also the west manifest repository).
+# docs           (required) Base URL of the hosted documentation, without the version folder.
+# docs_index     Page that opens a documentation version, relative to the version folder.
+#                Default: index.html
+# release_notes  Release notes page, relative to the version folder.
+# setup          Requirements and installation page, relative to the version folder.
+# summary        (required) One-sentence summary used in the overview table.
+# description    (required) Introduction in reStructuredText.
+# status         (required) Add-on-wide status: Supported, Experimental, or Maintenance.
+#                Use the level stated by the add-on documentation. If the add-on documents
+#                maturity only per feature, use the level of its core features.
+# maturity       Software maturity page, relative to the latest release folder.
+# note           Important information shown as a note in reStructuredText.
+# technologies   List of technologies and protocols.
+# socs           List of supported Nordic Semiconductor SoCs or SiPs.
+# requires       List of ``id`` values of add-ons that this add-on builds on.
+# links          Extra links. Each entry has ``title`` and either ``page`` (relative to
+#                the latest release folder) or ``url``.
+#
+# Release fields
+# --------------
+# version        (required) Version number without the ``v`` prefix.
+# tag            (required) Git tag of the release.
+# date           (required) Release date, YYYY-MM-DD.
+# ncs            (required) Compatible nRF Connect SDK version, without the ``v`` prefix.
+# type           ``release`` (default) or ``preview``.
+# docs           Documentation folder of the release. Default: the ``version`` value.
+#                Set to ``false`` if the documentation of the release is not published.
+# release_notes  Override of the add-on ``release_notes`` page for this release.
+# notes          Short note, for example key component versions.
+#
+# List releases from the highest to the lowest version. Previews of the same
+# version can be listed in any order. The highest release that is not a preview
+# is the latest release.
+
+addons:
+  - id: sdk-sidewalk
+    name: Amazon Sidewalk add-on
+    repo: https://github.com/nrfconnect/sdk-sidewalk
+    docs: https://nrfconnectdocs.nordicsemi.com/addons/addon-sidewalk
+    release_notes: release_notes_and_migration.html
+    setup: setting_up_sidewalk_environment/setting_up_environment.html
+    status: Supported
+    maturity: releases_and_migration/software_maturity.html
+    summary: Connect devices to Amazon Sidewalk, a shared low-bandwidth network, over Bluetooth LE, LoRa, or FSK.
+    description: |
+      Amazon Sidewalk is a shared network that uses compatible Amazon Echo and Ring devices as gateways to connect end devices at home and beyond.
+      The add-on supports Sidewalk over Bluetooth LE for home applications and, together with a Semtech sub-GHz radio transceiver, Sidewalk over LoRa and FSK for applications that need a longer range.
+    note: |
+      The Sidewalk protocol is owned and licensed by Amazon.
+      Before you download the add-on, read the Amazon license and its restrictions described in the add-on documentation.
+      The Amazon Sidewalk network is available only in the countries where Amazon enables Sidewalk gateways, currently North America and a subset of European countries.
+    technologies: [Amazon Sidewalk, Bluetooth LE, LoRa, FSK]
+    socs: [nRF52840, nRF54L10, nRF54L15, nRF54LM20A, nRF54LM20B, nRF54LV10A]
+    links:
+      - title: Compatibility matrix
+        page: compatibility_matrix.html
+    releases:
+      - version: 2.0.0
+        tag: v2.0.0-add-on
+        date: 2026-11-06
+        ncs: 3.4.1
+        notes: Sidewalk MCU SDK 2.0.0.60
+      - version: 1.3.0
+        tag: v1.3.0-add-on
+        date: 2026-08-31
+        ncs: 3.4.0
+        notes: Sidewalk MCU SDK 1.19.4
+      - version: 1.2.0
+        tag: v1.2.0-add-on
+        date: 2026-05-28
+        ncs: 3.3.0
+        notes: Sidewalk MCU SDK 1.19
+      - version: 1.1.0
+        tag: v1.1.0-add-on
+        date: 2025-10-10
+        ncs: 3.0.0
+        notes: Sidewalk MCU SDK 1.19
+      - version: 1.0.1
+        tag: v1.0.1-add-on
+        date: 2025-07-02
+        ncs: 3.0.0
+        notes: Sidewalk MCU SDK 1.18
+      - version: 1.0.0
+        tag: v1.0.0-add-on
+        date: 2025-04-29
+        ncs: 3.0.0
+        notes: Sidewalk MCU SDK 1.18
+
+  - id: ncs-door-lock-and-access-control
+    name: nRF Door Lock and Access Control add-on
+    repo: https://github.com/nrfconnect/ncs-door-lock-and-access-control
+    docs: https://nrfconnectdocs.nordicsemi.com/addons/door_lock_and_access_control
+    release_notes: release_notes.html
+    setup: software_requirements.html
+    status: Supported
+    summary: Reference for Aliro- and Matter-compatible door locks and access control readers.
+    description: |
+      The add-on provides a complete reference for building Aliro- and Matter-compatible locks and access control readers for residential and commercial applications.
+      It integrates Bluetooth LE, Ultra-Wideband (UWB), NFC, Thread, and Wi-Fi, so that you can choose the right technology for your use case.
+      Its vendor-agnostic platform abstraction APIs let you integrate UWB and NFC chips from other silicon vendors.
+    technologies: [Aliro, Matter, Bluetooth LE, UWB, NFC, Thread, Wi-Fi]
+    socs: [nRF52840, nRF5340, nRF54L15, nRF54LM20A, nRF54LM20B]
+    requires: [ncs-matter]
+    links:
+      - title: Compatibility matrix
+        page: compatibility_matrix.html
+    releases:
+      - version: 1.2.99-preview-nrf7120
+        tag: 1.2.99-preview-nrf7120
+        date: 2026-10-30
+        ncs: 3.5.0-preview4
+        type: preview
+        docs: 1.2.99-previewnrf7120
+        notes: nRF7120 preview
+      - version: 1.2.2
+        tag: v1.2.2
+        date: 2026-11-10
+        ncs: 3.4.1
+        notes: Aliro 1.0.0, Matter 1.6.0
+      - version: 1.2.1
+        tag: v1.2.1
+        date: 2026-10-16
+        ncs: 3.4.1
+        notes: Aliro 1.0.0, Matter 1.6.0
+      - version: 1.2.0
+        tag: v1.2.0
+        date: 2026-09-10
+        ncs: 3.4.0
+        notes: Aliro 1.0.0, Matter 1.6.0
+      - version: 1.1.1
+        tag: v1.1.1
+        date: 2026-07-10
+        ncs: 3.3.0
+        notes: Aliro 1.0.0, Matter 1.5.0
+      - version: 1.1.0
+        tag: v1.1.0
+        date: 2026-06-26
+        ncs: 3.3.0
+        notes: Aliro 1.0.0, Matter 1.5.0
+      - version: 1.0.1
+        tag: v1.0.1
+        date: 2026-05-29
+        ncs: 3.2.0
+        notes: Aliro 1.0.0, Matter 1.5.0
+      - version: 1.0.0
+        tag: v1.0.0
+        date: 2026-02-25
+        ncs: 3.2.0
+        notes: Aliro 1.0.0, Matter 1.5.0
+
+  - id: sdk-edge-ai
+    name: Edge AI add-on
+    repo: https://github.com/nrfconnect/sdk-edge-ai
+    docs: https://nrfconnectdocs.nordicsemi.com/addons/addon-edge-ai
+    release_notes: releases_and_maturity/release_notes.html
+    setup: quick_start/sdk_setup.html
+    status: Supported
+    maturity: releases_and_maturity/software_maturity.html
+    summary: Run machine learning models on Nordic Semiconductor devices.
+    description: |
+      The add-on contains solutions and integrations for running machine learning models directly on Nordic Semiconductor devices.
+      It provides the nRF Edge AI Library with a compact C runtime for model inference, digital signal processing (DSP) primitives for sensor data, the Axon NPU driver, an Edge Impulse integration, and samples.
+    technologies: [Edge AI, Machine learning]
+    socs: [nRF54H20, nRF54L05, nRF54L10, nRF54L15, nRF54LM20A, nRF54LM20B]
+    releases:
+      - version: 3.0.0
+        tag: v3.0.0
+        date: 2026-10-14
+        ncs: 3.4.1
+      - version: 2.3.0
+        tag: v2.3.0
+        date: 2026-08-21
+        ncs: 3.4.0
+        release_notes: release_notes.html
+      - version: 2.2.0
+        tag: v2.2.0
+        date: 2026-07-10
+        ncs: 3.4.0
+        release_notes: release_notes.html
+      - version: 2.1.0
+        tag: v2.1.0
+        date: 2026-05-12
+        ncs: 3.3.0
+        release_notes: release_notes.html
+      - version: 2.0.0
+        tag: v2.0.0
+        date: 2026-03-06
+        ncs: 3.3.0-preview2
+        release_notes: release_notes.html
+      - version: 1.0.0
+        tag: v1.0.0
+        date: 2025-12-09
+        ncs: 3.2.0
+        release_notes: release_notes.html
+
+  - id: ncs-hid
+    name: HID add-on
+    repo: https://github.com/nrfconnect/ncs-hid
+    docs: https://nrfconnectdocs.nordicsemi.com/addons/addon-hid
+    release_notes: release_notes.html
+    setup: setup.html
+    status: Supported
+    summary: Develop Human Interface Devices, such as keyboards, mice, and game controllers.
+    description: |
+      The add-on provides a complete solution for developing Human Interface Devices (HID), such as keyboards, mice, and game controllers.
+      It combines device firmware based on the nRF Desktop reference design with host-side tools that configure and update the device at runtime.
+    technologies: [HID, Bluetooth LE, USB]
+    socs: [nRF54L05, nRF54L10, nRF54L15, nRF54LC10A, nRF54LM20A, nRF54LM20B, nRF54LS05A, nRF54LS05B]
+    releases:
+      - version: 1.0.0
+        tag: v1.0.0
+        date: 2026-10-06
+        ncs: 3.4.1
+
+  - id: ncs-knx-iot
+    name: KNX IoT add-on
+    repo: https://github.com/nrfconnect/ncs-knx-iot
+    docs: https://nrfconnectdocs.nordicsemi.com/addons/ncs-knx-iot
+    release_notes: release-notes.html
+    setup: setup.html
+    status: Experimental
+    maturity: software_maturity.html
+    summary: Develop KNX IoT building automation applications that run over Thread.
+    description: |
+      The add-on provides support for developing KNX IoT applications based on the third-party KNX IoT Point API stack.
+      The applications run over Thread on Nordic Semiconductor devices, and you can commission them with the ETS tool.
+    technologies: [KNX IoT, Thread]
+    socs: [nRF54L15, nRF54LC10A, nRF54LM20A, nRF54LM20B]
+    releases:
+      - version: 0.7.0
+        tag: v0.7.0
+        date: 2026-10-23
+        ncs: 3.4.1
+      - version: 0.1.0
+        tag: v0.1.0
+        date: 2026-07-28
+        ncs: 3.4.0
+
+  - id: ncs-matter
+    name: Matter add-on
+    repo: https://github.com/nrfconnect/ncs-matter
+    docs: https://nrfconnectdocs.nordicsemi.com/addons/ncs-matter
+    release_notes: release_notes.html
+    setup: setup.html
+    status: Supported
+    maturity: software_maturity.html
+    summary: Develop Matter accessories and applications over Thread and Wi-Fi.
+    description: |
+      The add-on provides support for developing Matter accessories and applications based on the Matter stack.
+      It includes Matter over Thread and Matter over Wi-Fi samples, guides for configuring and testing Matter devices, and guidance for end products, such as certification, factory provisioning, and DFU.
+    technologies: [Matter, Thread, Wi-Fi, Bluetooth LE]
+    socs: [nRF52840, nRF5340, nRF54L10, nRF54L15, nRF54LM20A, nRF54LM20B]
+    releases:
+      - version: 1.0.99-preview-nrf7120
+        tag: v1.0.99-preview-nrf7120
+        date: 2026-10-20
+        ncs: 3.5.0-preview4
+        type: preview
+        notes: nRF7120 preview
+      - version: 1.0.99-preview-thread-hdr
+        tag: v1.0.99-preview-thread-hdr
+        date: 2026-09-18
+        ncs: 3.4.0
+        type: preview
+        notes: Thread HDR preview
+      - version: 1.0.1
+        tag: v1.0.1
+        date: 2026-10-28
+        ncs: 3.4.0
+        notes: Matter 1.6.0
+      - version: 1.0.0
+        tag: v1.0.0
+        date: 2026-08-27
+        ncs: 3.4.0
+        notes: Matter 1.6.0
+
+  - id: ncs-matter-zigbee
+    name: Matter and Zigbee add-on
+    repo: https://github.com/nrfconnect/ncs-matter-zigbee
+    docs: https://nrfconnectdocs.nordicsemi.com/addons/ncs-matter-zigbee
+    release_notes: release_notes.html
+    setup: setup.html
+    status: Supported
+    maturity: software-maturity.html
+    summary: Combine Matter and Zigbee in a single application on one SoC.
+    description: |
+      The add-on provides support for developing applications that use a combined solution based on Matter and Zigbee.
+      Zigbee and Matter over Thread time-share the IEEE 802.15.4 radio on a single SoC, and radio ownership is handed over at commissioning time.
+    technologies: [Matter, Zigbee, Thread]
+    socs: [nRF54L15, nRF54LM20A, nRF54LM20B]
+    requires: [ncs-zigbee]
+    releases:
+      - version: 1.0.0
+        tag: v1.0.0
+        date: 2026-08-14
+        ncs: 3.4.0
+        notes: Zigbee R23 add-on 1.4.0
+
+  - id: ncs-matter-edge-ai
+    name: Matter Edge AI add-on
+    repo: https://github.com/nrfconnect/ncs-matter-edge-ai
+    docs: https://nrfconnectdocs.nordicsemi.com/addons/ncs-matter-edge-ai
+    release_notes: release_notes.html
+    setup: setup.html
+    status: Experimental
+    summary: Develop Matter accessories that use on-device Edge AI inference.
+    description: |
+      The add-on combines Matter smart home protocol support with Edge AI capabilities, so that you can develop Matter accessories that use on-device inference, for example, for wake word and keyword detection.
+      It builds on the Edge AI add-on and requires the nRF54LM20B SoC with the Axon NPU.
+    technologies: [Matter, Edge AI, Thread]
+    socs: [nRF54LM20B]
+    requires: [sdk-edge-ai]
+    releases:
+      - version: 1.0.0
+        tag: v1.0.0
+        date: 2026-07-24
+        ncs: 3.4.0
+        notes: Edge AI add-on 2.2.0
+
+  - id: ncs-serial-modem
+    name: Serial Modem add-on
+    repo: https://github.com/nrfconnect/ncs-serial-modem
+    docs: https://nrfconnectdocs.nordicsemi.com/addons/addon-serial_modem
+    docs_index: main/index.html
+    release_notes: main/releases/releases.html
+    setup: main/gsg_guide.html
+    status: Supported
+    maturity: main/app/README.html
+    summary: Use an nRF91 Series device as a stand-alone cellular modem controlled by a host MCU.
+    description: |
+      The Serial Modem application emulates a stand-alone modem on an nRF91 Series device, so that you can run your application on a separate host MCU that controls the modem with AT commands.
+      The add-on also includes host samples and the AT commands reference for the nRF91M1 module, which comes pre-programmed with the Serial Modem application.
+    technologies: [LTE-M, NB-IoT, NTN, Cellular]
+    socs: [nRF9151]
+    links:
+      - title: nRF91M1 AT Commands Reference
+        page: nrf91m1/index_nrf91m1.html
+    releases:
+      - version: 2.0.0
+        tag: v2.0.0
+        date: 2026-10-07
+        ncs: 3.4.1
+      - version: 1.0.1
+        tag: v1.0.1
+        date: 2026-03-26
+        ncs: 3.2.4
+        release_notes: main/release_notes.html
+      - version: 1.0.0
+        tag: v1.0.0
+        date: 2026-02-19
+        ncs: 3.2.2
+        release_notes: main/release_notes.html
+
+  # Releases 0.1.0 to 0.4.0 and the nRF54LM20-preview1 tag are omitted:
+  # they are superseded and their documentation is not published.
+  - id: ncs-zigbee
+    name: Zigbee R23 add-on
+    repo: https://github.com/nrfconnect/ncs-zigbee
+    docs: https://nrfconnectdocs.nordicsemi.com/addons/ncs-zigbee
+    release_notes: release-notes.html
+    setup: setup.html
+    status: Supported
+    maturity: software-maturity.html
+    summary: Develop Zigbee 4.0 and Zigbee 3.0 applications based on the ZBOSS stack.
+    description: |
+      The add-on provides support for developing Zigbee applications based on the third-party precompiled ZBOSS stack, and is the primary Nordic Semiconductor solution for new Zigbee designs.
+      Starting with v2.0.0, it supports Zigbee 4.0 with a Zigbee R23.2-compatible stack.
+      For Zigbee 3.0 designs, use the v1.4.x releases, which integrate a Zigbee R23.1-compatible stack and enable the R22 compatibility mode by default.
+    technologies: [Zigbee]
+    socs: [nRF52833, nRF52840, nRF5340, nRF54L05, nRF54L10, nRF54L15, nRF54LC10A, nRF54LM20A, nRF54LM20B]
+    releases:
+      - version: 2.0.0
+        tag: v2.0.0
+        date: 2026-11-16
+        ncs: 3.4.2
+        notes: Zigbee 4.0, ZBOSS 5.0.5.2
+      - version: 1.4.1
+        tag: v1.4.1
+        date: 2026-11-27
+        ncs: 3.4.2
+        notes: ZBOSS 4.2.7.1
+      - version: 1.4.0
+        tag: v1.4.0
+        date: 2026-08-04
+        ncs: 3.4.0
+        notes: ZBOSS 4.2.2.5
+      - version: 1.3.0
+        tag: v1.3.0
+        date: 2026-02-23
+        ncs: 2.9.2
+        notes: ZBOSS 4.2.2.4
+      - version: 1.2.1
+        tag: v1.2.1
+        date: 2025-10-10
+        ncs: 2.9.2
+        notes: ZBOSS 4.2.2.3
+      - version: 1.2.0
+        tag: v1.2.0
+        date: 2025-08-22
+        ncs: 2.9.0
+        notes: ZBOSS 4.2.2.0
+      - version: 1.1.0
+        tag: v1.1.0
+        date: 2025-08-08
+        ncs: 2.9.0
+        notes: ZBOSS 4.2.2.0
+      - version: 1.0.0
+        tag: v1.0.0
+        date: 2025-07-07
+        ncs: 2.9.0
+        notes: ZBOSS 4.2.0.0
+
+  - id: ncs-zigbee-r22
+    name: Zigbee R22 add-on
+    repo: https://github.com/nrfconnect/ncs-zigbee-r22
+    docs: https://nrfconnectdocs.nordicsemi.com/addons/zigbee-r22
+    release_notes: release-notes.html
+    setup: setup.html
+    status: Maintenance
+    summary: Maintain existing Zigbee R22 products based on the ZBOSS R22 stack.
+    description: |
+      The add-on provides support for developing Zigbee R22 applications based on the third-party precompiled ZBOSS R22 stack.
+    note: |
+      Zigbee R22 is in maintenance mode and is not recommended for new Zigbee designs.
+      It receives critical bug fixes and security updates, but no new features.
+      For new designs, use the :ref:`Zigbee R23 add-on <addon_ncs-zigbee>`.
+    technologies: [Zigbee]
+    socs: [nRF52833, nRF52840, nRF5340]
+    releases:
+      - version: 1.0.1
+        tag: v1.0.1
+        date: 2025-07-15
+        ncs: 2.9.0
+      - version: 1.0.0
+        tag: v1.0.0
+        date: 2025-03-10
+        ncs: 2.9.0

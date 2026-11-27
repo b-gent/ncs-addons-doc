@@ -1,0 +1,92 @@
+/*
+ * Styles for the nRF Connect SDK add-on index.
+ */
+
+/* The add-on index is not versioned, so the version switcher has nothing to offer. */
+.ncs-header .dropdown:has(> .ncs-btn-versions) {
+  display: none;
+}
+
+/* Badges, created with the :addon-badge: role. */
+.addon-badge {
+  display: inline-block;
+  margin-left: 0.3em;
+  padding: 0 0.5em;
+  border-radius: 0.65em;
+  font-size: 0.75em;
+  font-weight: 700;
+  line-height: 1.6;
+  vertical-align: middle;
+  white-space: nowrap;
+  color: #ffffff;
+  background-color: #6b7280;
+}
+
+.addon-badge-latest {
+  background-color: #00a9ce;
+}
+
+.addon-badge-development {
+  background-color: #0033a0;
+}
+
+.addon-badge-supported {
+  background-color: #2e8540;
+}
+
+.addon-badge-preview {
+  color: #333f48;
+  background-color: #ffcd00;
+}
+
+.addon-badge-experimental {
+  background-color: #ee7623;
+}
+
+.addon-badge-maintenance {
+  background-color: #6b7280;
+}
+
+/* Generated catalog tables */
+.rst-content table.docutils.addon-overview,
+.rst-content table.docutils.addon-info,
+.rst-content table.docutils.addon-releases,
+.rst-content table.docutils.addon-compatibility,
+.rst-content table.docutils.addon-recent {
+  width: 100%;
+  margin-bottom: 1.5em;
+}
+
+.rst-content table.docutils.addon-overview td,
+.rst-content table.docutils.addon-info td,
+.rst-content table.docutils.addon-compatibility td {
+  white-space: normal;
+}
+
+.rst-content table.docutils.addon-info th.stub {
+  width: 22%;
+  white-space: nowrap;
+  font-weight: 700 !important;
+}
+
+.rst-content table.docutils.addon-info code.literal {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.rst-content table.docutils.addon-compatibility td ul {
+  margin-bottom: 0;
+}
+
+.rst-content table.docutils.addon-compatibility td ul li {
+  list-style: none;
+  margin: 0 0 0.2em 0;
+}
+
+.rst-content table.docutils.addon-compatibility td ul li > p {
+  margin: 0;
+}
+
+.rst-content table.docutils.addon-releases td em {
+  color: #6b7280;
+}
